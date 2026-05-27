@@ -10,6 +10,13 @@ function buildApp(ids: string[] = []) {
 }
 
 describe("queue API", () => {
+  it("serves the queue workspace", async () => {
+    const response = await request(buildApp()).get("/");
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain("Workflow queues");
+  });
+
   it("returns the list of queues", async () => {
     const response = await request(buildApp()).get("/queues");
 

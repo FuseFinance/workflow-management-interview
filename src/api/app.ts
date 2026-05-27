@@ -1,3 +1,4 @@
+import path from "path";
 import express, { NextFunction, Request, Response } from "express";
 import { NotFoundError, ValidationError } from "../domain/errors";
 import { QueueService, createQueueService } from "../services/queueService";
@@ -10,6 +11,7 @@ export function createApp(queueService: QueueService = createQueueService()) {
   const app = express();
 
   app.use(express.json());
+  app.use(express.static(path.join(process.cwd(), "public")));
 
   app.get("/health", (_request, response) => {
     response.json({ status: "ok" });
